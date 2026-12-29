@@ -225,3 +225,23 @@ across the shared PHP base, Manager FPM and Manager Nginx on both platforms.
 
 The audited index for PHP base `8.3.37-alpine3.24-r2` is
 `sha256:0441b95273dff50c91c9a0da4d64d9bf8db14bc9c41b78629eaf98e815f1d81a`.
+
+## Manager 0.15.6 local acceptance
+
+The December 29 audit of Manager 0.15.5 identified 15 Alpine CVEs and 63
+distinct Composer advisories. The PHP 8.3 security release had advanced to
+8.3.38. [Scheduled audit](https://github.com/robmoraes/quick-quiz/actions/runs/52557219943)
+
+| Local check | Result |
+| --- | --- |
+| PHP base and Manager FPM on AMD64 and ARM64 | PHP 8.3.38, sqlite-libs 3.54.1-r1, required extensions loaded, FPM upload progress off |
+| Manager web on both platforms | Nginx 1.30.9-r1 |
+| Package inventory across all six images | BusyBox 1.37.0-r35, OpenSSL libraries 3.5.10-r0 and libxml2 2.13.9-r5 |
+| Trivy and Composer | Zero HIGH or CRITICAL image findings, zero exceptions and zero advisories in the full or production Composer audits |
+| PHPUnit with disposable PostgreSQL on AMD64 | 221 tests, 923 assertions, zero skips |
+| Authenticated Redis 7.4 on AMD64 | Predis 3.9.0 read a session created by 2.4.1, updated it with the expected prefix and TTL in database 1, and removed it on logout |
+| Security policy and audit tests | 14 passed |
+| HTTP acceptance on both platforms | Login, bearer authentication, CSRF, browser CRUD, multipart import, session continuity after FPM replacement, logout and secure cookies passed |
+
+The audited local OCI index for PHP base `8.3.38-alpine3.24-r1` is
+`sha256:24fdc03f380a775c3904b3f58006384fa05230fb432212a9217100d4f6cd16c3`.
