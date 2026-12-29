@@ -178,7 +178,7 @@ docker login
 make -C deploy php-base BUILDER=multiarch OUTPUT=push
 ```
 
-This command publishes the default tag `8.3.37-alpine3.24-r2` and updates `latest`.
+This command publishes the default tag `8.3.38-alpine3.24-r1` and updates `latest`.
 PHP, Alpine, or package security updates require reviewing the Dockerfile,
 incrementing the revision, and rebuilding both architectures.
 

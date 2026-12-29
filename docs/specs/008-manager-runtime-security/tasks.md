@@ -1,7 +1,7 @@
 # Tasks: Manager Runtime Security
 
-Status: Manager releases through 0.15.4 verified. The 0.15.5 maintenance
-addresses CVE-2026-86144 in the PHP base and Manager Nginx.
+Status: Manager releases through 0.15.5 verified. The 0.15.6 maintenance
+covers the PHP runtime, Alpine packages and Composer security updates.
 See [verification.md](verification.md).
 
 ## Stage 1 — Corrected Runtime
@@ -147,4 +147,17 @@ See [verification.md](verification.md).
     [November 23 audit](https://github.com/robmoraes/quick-quiz/actions/runs/45248342338).
 22. [x] Verify the rebuilt base and both Manager images on AMD64 and ARM64.
     See the [local acceptance results](verification.md#manager-0155-local-acceptance).
-23. [ ] Release Manager 0.15.5 through the normal PR and tag workflow.
+23. [x] Release Manager 0.15.5 through the normal PR and tag workflow.
+    [PR 58](https://github.com/robmoraes/quick-quiz/pull/58) and the
+    [release audit](https://github.com/robmoraes/quick-quiz/actions/runs/45291427062)
+    passed.
+
+## Runtime and dependency maintenance — Manager 0.15.6
+
+24. [x] Refresh PHP, Nginx, Alpine packages and Composer dependencies following
+    the [December 29 audit](https://github.com/robmoraes/quick-quiz/actions/runs/52557219943).
+25. [x] Verify the six platform images, HTTP acceptance, PostgreSQL tests and
+    Redis session compatibility across the Predis major upgrade.
+    See the [local acceptance results](verification.md#manager-0156-local-acceptance).
+26. [x] Publish the audited PHP base and verify its index and platform digests.
+27. [ ] Release Manager 0.15.6 through the normal PR and tag workflow.

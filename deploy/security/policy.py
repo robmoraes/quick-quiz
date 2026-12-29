@@ -5,7 +5,7 @@ import re
 
 PLATFORMS = ("linux/amd64", "linux/arm64")
 KINDS = ("php-base", "manager-fpm", "manager-web")
-MINIMUM_PHP = "8.3.37"
+MINIMUM_PHP = "8.3.38"
 INCIDENTS = {"CVE-2026-109618", "CVE-2026-109619"}
 
 

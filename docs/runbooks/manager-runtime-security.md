@@ -34,7 +34,7 @@ It does not connect to an existing Manager, database or question bank.
 
 PHP in the official image is compiled outside the Alpine package manager.
 Therefore OS scanning alone cannot establish its patch status. The audit also
-checks actual PHP versions against both the minimum supported patch (8.3.37) and the
+checks actual PHP versions against both the minimum supported patch (8.3.38) and the
 current supported 8.3 release returned by PHP.net. An unavailable release feed
 is incomplete verification, not a clean result. Keep reviewing upstream advisories.
 
@@ -55,7 +55,7 @@ To audit explicit public release references without registry write credentials:
 
 ```sh
 python3 deploy/security/audit.py --output /tmp/quickquiz-manager-release-audit \
-  --image php-base=example/php-base:8.3.37-alpine3.24-r2 \
+  --image php-base=example/php-base:8.3.38-alpine3.24-r1 \
   --image manager-fpm=example/manager-fpm:vX.Y.Z \
   --image manager-web=example/manager-web:vX.Y.Z
 ```
@@ -94,10 +94,10 @@ advisories and exact affected artifacts. Resolve Composer updates using the
 supported PHP runtime, keeping compatibility dependencies within its supported
 Symfony line. Retain the published PHP base when its own two-platform checks
 pass; use `build-candidates.sh OUTPUT --published-base` and audit both resulting
-Manager archives as in the local acceptance procedure. Manager Nginx requires
-libxml2 >=2.13.9-r3 (also required by the PHP base),
-libexpat >=2.10.0-r0 and libxslt >=1.1.43-r4 so a rebuild cannot retain the
-older vulnerable packages.
+Manager archives as in the local acceptance procedure. Both Dockerfiles require
+BusyBox >=1.37.0-r35, libssl3 >=3.5.10-r0 and libxml2 >=2.13.9-r5.
+The PHP base also requires sqlite-libs >=3.54.1-r1 and libpq >=18.7-r0.
+Manager Nginx requires libexpat >=2.10.0-r0 and libxslt >=1.1.43-r4.
 Run the full PHPUnit/PostgreSQL suite and both-platform HTTP acceptance, prepare
 a Manager patch version and publish through the normal app-scoped tag workflow.
 

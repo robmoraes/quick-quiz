@@ -9,6 +9,17 @@ format.
 
 ## [Unreleased]
 
+## [0.15.6] - 2026-12-29
+
+### Security
+
+- Upgrade the PHP-FPM base to PHP 8.3.38 and the Manager web image to Nginx
+  1.30.9. Refresh Alpine packages including BusyBox, OpenSSL, libxml2 and SQLite.
+- Update Symfony components to 7.4.27, UX Turbo to 2.36.5, Twig to 3.32.1,
+  Guzzle to 8.9.1 and JMESPath to 2.11.0 for the December security advisories.
+- Upgrade the Redis session client to Predis 3.9.0 to address connection
+  reuse, TLS, client option handling and MONITOR parsing advisories.
+
 ## [0.15.5] - 2026-11-23
 
 ### Security
@@ -227,7 +238,8 @@ Cumulative notes retained from earlier releases.
   `DOCKERHUB_MANAGER_FPM_IMAGE` and `DOCKERHUB_MANAGER_WEB_IMAGE` production
   environment variables.
 
-[Unreleased]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.5...HEAD
+[Unreleased]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.6...HEAD
+[0.15.6]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.5...manager%2Fv0.15.6
 [0.15.5]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.4...manager%2Fv0.15.5
 [0.15.4]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.3...manager%2Fv0.15.4
 [0.15.3]: https://github.com/robmoraes/quick-quiz/compare/manager%2Fv0.15.2...manager%2Fv0.15.3
