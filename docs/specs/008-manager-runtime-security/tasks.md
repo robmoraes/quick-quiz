@@ -159,5 +159,5 @@ See [verification.md](verification.md).
 25. [x] Verify the six platform images, HTTP acceptance, PostgreSQL tests and
     Redis session compatibility across the Predis major upgrade.
     See the [local acceptance results](verification.md#manager-0156-local-acceptance).
-26. [ ] Publish the audited PHP base and verify its index and platform digests.
+26. [x] Publish the audited PHP base and verify its index and platform digests.
 27. [ ] Release Manager 0.15.6 through the normal PR and tag workflow.

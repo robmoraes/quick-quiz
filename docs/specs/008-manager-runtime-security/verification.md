@@ -243,5 +243,9 @@ distinct Composer advisories. The PHP 8.3 security release had advanced to
 | Security policy and audit tests | 14 passed |
 | HTTP acceptance on both platforms | Login, bearer authentication, CSRF, browser CRUD, multipart import, session continuity after FPM replacement, logout and secure cookies passed |
 
-The audited local OCI index for PHP base `8.3.38-alpine3.24-r1` is
+The published Docker Hub index for `robmoraes/quick-quiz-php-base:8.3.38-alpine3.24-r1` matches the audited OCI archive at
 `sha256:24fdc03f380a775c3904b3f58006384fa05230fb432212a9217100d4f6cd16c3`.
+The published platform manifests also matched the audited images.
+
+- `linux/amd64` — `sha256:a6e2cc65651a50a38290092a17ed6adcf2e46c86011f46b7862e07b8d76813ed`
+- `linux/arm64` — `sha256:3aa485b599880d7c0f58bd8bd620b967c42c0790408e81d126ed00a452e0a228`
